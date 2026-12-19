@@ -1,0 +1,268 @@
+/* ==========================================================================
+   1. DESIGN TOKENS (Pertemuan 4: Lapis Primitif & Semantik)
+   ========================================================================== */
+:root {
+  /* LAPIS 1: Primitif (nilai mentah) */
+  --green-700: #167a4c;
+  --green-800: #12633d;
+  --green-100: rgba(22, 122, 76, 0.12);
+
+  --slate-50: #f4f6f9;
+  --slate-100: #f8fafc;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-700: #334155;
+  --slate-900: #0f172a;
+  --white: #ffffff;
+
+  /* Skala Spasi (rem) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+
+  /* Skala Tipografi */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+
+  /* Radius & Bayangan */
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
+
+  /* LAPIS 2: Semantik (peran) */
+  --color-bg: var(--slate-50);
+  --color-surface: var(--white);
+  --color-surface-hover: var(--slate-100);
+  --color-text: var(--slate-900);
+  --color-text-muted: var(--slate-500);
+  --color-text-placeholder: var(--slate-400);
+  --color-border: var(--slate-300);
+  --color-border-subtle: var(--slate-200);
+  --color-primary: var(--green-700);
+  --color-primary-hover: var(--green-800);
+  --color-focus-ring: var(--green-100);
+  --color-on-primary: var(--white);
+  --color-cancel-text: var(--slate-700);
+}
+
+/* ==========================================================================
+   2. RESET & BASE (Pertemuan 4: box-sizing global & tipografi relatif)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: var(--text-md) / 1.6 var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  padding: var(--space-4);
+}
+
+/* ==========================================================================
+   3. LAYOUT MOBILE-FIRST (Pertemuan 5 & 6: Default 1 kolom untuk layar sempit)
+   ========================================================================== */
+form {
+  background-color: var(--color-surface);
+  width: 100%;
+  max-width: 48.75rem; /* ~780px */
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border-subtle);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+form h2 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: capitalize;
+  margin-bottom: calc(var(--space-4) * -0.75);
+}
+
+form p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Sembunyikan tag <br> bawaan HTML agar spasi diatur oleh gap */
+.input_field br {
+  display: none;
+}
+
+.input_field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.input_field label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Input, Select, dan Textarea */
+.input_field input[type="text"],
+.input_field select,
+.input_field textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input_field input::placeholder,
+.input_field textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Aksesibilitas Fokus */
+.input_field input[type="text"]:focus-visible,
+.input_field select:focus-visible,
+.input_field textarea:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.input_field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  padding-right: 2.5rem;
+}
+
+.input_field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* Tombol (Default layar sempit: lebar penuh) */
+form button {
+  width: 100%;
+  padding: 0.7rem var(--space-6);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-transform: capitalize;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+form button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+form button[type="submit"] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-primary);
+}
+
+form button[type="submit"]:hover {
+  background-color: var(--color-primary-hover);
+}
+
+form button:not([type="submit"]) {
+  background-color: var(--color-surface);
+  color: var(--color-cancel-text);
+  border: 1px solid var(--color-border);
+}
+
+form button:not([type="submit"]):hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* ==========================================================================
+   4. MEDIA QUERY MOBILE-FIRST (Pertemuan 6: Tablet & Desktop >= 40rem)
+   ========================================================================== */
+@media (min-width: 40rem) {
+  body {
+    padding: var(--space-6);
+  }
+
+  form {
+    padding: var(--space-8) 2.25rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  form h2,
+  form p,
+  .input_field {
+    grid-column: 1 / -1;
+  }
+
+  /* Khusus Kelurahan & Kategori Usulan sejajar 2 kolom */
+  form > .input_field:nth-of-type(2),
+  form > .input_field:nth-of-type(3) {
+    grid-column: span 1;
+  }
+
+  /* Tombol Cancel & Kirim Usulan sejajar di pojok kanan bawah */
+  form button {
+    grid-column: 2;
+    grid-row: 7;
+    justify-self: end;
+    width: auto;
+    margin-top: var(--space-2);
+  }
+
+  form button[type="submit"] {
+    min-width: 9rem;
+  }
+
+  form button:not([type="submit"]) {
+    margin-right: 9.75rem; /* Disesuaikan dengan lebar tombol "Kirim Usulan" + gap */
+  }
+}
+
+.alert {
+  grid-column: 1 / -1;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.alert-success {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
