@@ -1,4 +1,4 @@
-# Server web PHP untuk NOTICE (opsional: abaikan jika sudah punya kontainer PHP di jaringan DevStone)
+# Server web PHP untuk NOTICE
 FROM php:8.3-apache
 
 RUN apt-get update \
@@ -6,3 +6,11 @@ RUN apt-get update \
     && docker-php-ext-install pdo_mysql curl \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# Salin file aplikasi NOTICE ke direktori Apache
+COPY notice-v14/index.html /var/www/html/
+COPY notice-v14/.htaccess /var/www/html/.htaccess
+COPY notice-v14/css/ /var/www/html/css/
+COPY notice-v14/js/ /var/www/html/js/
+COPY notice-v14/assets/ /var/www/html/assets/
+COPY notice-v14/api/ /var/www/html/api/
