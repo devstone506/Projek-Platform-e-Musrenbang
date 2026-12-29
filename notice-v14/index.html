@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script src="js/tema-awal.js"></script>
+<title>NOTICE e-Musrenbang Kecamatan Umbul Harjo</title>
+<meta name="claude:search" content="Prototipe interaktif platform NOTICE Kecamatan Umbul Harjo, Kota Yogyakarta. Portal warga (OTP, usulan, voting) terbuka untuk umum, sedangkan panel verifikasi operator kelurahan dan dashboard Bappeda dengan ekspor CSV RKPD ada di halaman petugas yang terpisah. Tersedia mode demo untuk uji coba. Tampilan bersih dengan warna biru tua dan hijau, tersedia mode terang dan gelap.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="js/tailwind.config.js"></script>
+<link rel="stylesheet" href="css/warna.css">
+<link rel="stylesheet" href="css/dasar.css">
+<link rel="stylesheet" href="css/komponen.css">
+<link rel="stylesheet" href="css/animasi.css">
+<!-- Komponen @apply: harus tetap inline karena Tailwind CDN hanya memproses blok ini -->
+<style type="text/tailwindcss">
+@layer components{
+.btn{@apply w-full min-h-[48px] px-4 rounded-lg font-semibold text-[15px] inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed}
+.b-p{@apply bg-btn text-onb}.b-g{@apply bg-okb text-onb}.b-o{@apply border border-line bg-card text-ink}.b-d{@apply bg-okbg text-ok}
+.inp{@apply w-full min-h-[48px] px-3.5 rounded-lg border border-line bg-card text-ink text-[15px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand}
+.lbl{@apply block text-sm font-semibold mb-1}
+.card{@apply bg-card border border-line rounded-xl}
+}
+</style>
+</head>
+<body>
+<a href="#app" onclick="event.preventDefault();document.getElementById('app').focus()" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-btn focus:text-onb focus:px-4 focus:py-2 focus:rounded-lg">Lewati ke konten utama</a>
+<div id="gov" class="bg-hdr text-white"><div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 text-[13px]"><i data-lucide="landmark" class="w-4 h-4 shrink-0"></i><span class="font-semibold">Pemerintah Kota Yogyakarta</span><span class="hidden sm:inline opacity-80">· Kecamatan Umbul Harjo</span><button id="tg" type="button" onclick="setTheme()" aria-label="Ganti ke mode gelap" class="ml-auto inline-flex items-center gap-1.5 min-h-[36px] -my-1.5 px-2.5 rounded-md border border-white/25 hover:bg-white/10 text-[13px] font-medium"><svg class="tg-moon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="tg-sun w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="hidden sm:inline">Mode gelap</span></button></div></div>
+<header id="hd" class="sticky z-50 bg-card border-b border-line" style="top:env(safe-area-inset-top,0px)"></header>
+<div id="net" role="alert" hidden class="bg-warnbg text-warn border-b border-line text-sm text-center py-2 px-4"></div>
+<main id="app" tabindex="-1" class="max-w-7xl mx-auto p-3 sm:p-5 outline-none"></main>
+<footer id="ft" class="border-t border-line mt-6 bg-soft"><div class="max-w-7xl mx-auto px-3 sm:px-5 py-5 grid gap-3 sm:grid-cols-[1fr_auto] text-sm"><div><div class="font-semibold">NOTICE · e-Musrenbang Kecamatan Umbul Harjo</div><p class="text-mute mt-1 max-w-xl">Sistem informasi musyawarah perencanaan pembangunan Kecamatan Umbul Harjo, Pemerintah Kota Yogyakarta.</p></div><nav class="flex flex-wrap gap-x-5 items-start" aria-label="Informasi layanan"><button class="text-brand font-medium underline py-2" onclick="info('panduan')">Panduan</button><button class="text-brand font-medium underline py-2" onclick="info('privasi')">Kebijakan Privasi</button><button class="text-brand font-medium underline py-2" onclick="info('bantuan')">Bantuan</button></nav></div><div class="border-t border-line"><div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 text-xs text-mute flex flex-wrap items-center justify-between gap-2"><span>© 2026 Kecamatan Umbul Harjo, Pemerintah Kota Yogyakarta</span><button id="dm" type="button" aria-pressed="false" onclick="setDemo(!S.demo)" class="underline py-1">Mode demo: mati</button></div></div></footer>
+<div id="modal"></div>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-4 z-[90] bg-ink text-bg rounded-lg px-4 py-3 text-sm items-center gap-2 w-max max-w-[92vw]" style="display:none" role="status"></div>
+<script src="js/konfigurasi.js"></script>
+<script src="js/teks.js"></script>
+<script src="js/fungsi.js"></script>
+<script src="js/data-contoh.js"></script>
+<script src="js/state.js"></script>
+<script src="js/klien-api.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/komponen.js"></script>
+<script src="js/foto.js"></script>
+<script src="js/tata-letak.js"></script>
+<script src="js/autentikasi.js"></script>
+<script src="js/halaman/beranda.js"></script>
+<script src="js/halaman/warga.js"></script>
+<script src="js/halaman/operator.js"></script>
+<script src="js/halaman/bappeda.js"></script>
+<script src="js/server.js"></script>
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

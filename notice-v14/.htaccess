@@ -1,0 +1,5 @@
+# Untuk hosting Apache biasa (butuh AllowOverride All). Tidak dipakai oleh docker-compose.web.yml.
+Options -Indexes
+<FilesMatch "^\.|\.(sql|yml|yaml|md|example)$|^Dockerfile">
+  Require all denied
+</FilesMatch>

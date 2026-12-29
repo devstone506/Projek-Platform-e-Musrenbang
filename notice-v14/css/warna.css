@@ -1,0 +1,110 @@
+/* ============================================================
+   NOTICE · css/warna.css
+   Design token (warna)
+   Semua warna dan gradasi ada di sini. Mode gelap ditulis dua kali (otomatis mengikuti perangkat, dan manual lewat tombol): ubah KEDUANYA bersamaan. Blok cetak memaksa warna terang.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #fff;
+  --card: #fff;
+  --ink: #1a2330;
+  --mute: #5d6978;
+  --line: #dfe4ea;
+  --brand: #13447a;
+  --btn: #13447a;
+  --hdr: #0f3a68;
+  --brandbg: #e7eff8;
+  --ok: #1b7a4a;
+  --okb: #1b7a4a;
+  --okbg: #e3f3ea;
+  --warn: #935d00;
+  --warnbg: #fcf0d6;
+  --bad: #b02a22;
+  --badbg: #fbe8e6;
+  --soft: #eef1f5;
+  --onb: #fff;
+  /* banner utama: gradasi 3 titik + dua lingkaran dekoratif */
+  --hero-a: #0b2a4d;
+  --hero-b: #12408a;
+  --hero-c: #1b55b8;
+  --hero-lingkar-1: rgba(255, 255, 255, 0.09);
+  --hero-lingkar-2: rgba(255, 255, 255, 0.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0d1520;
+    --card: #141f2d;
+    --ink: #e8edf3;
+    --mute: #9eabba;
+    --line: #2f4156;
+    --brand: #7ab2ec;
+    --btn: #2a67b0;
+    --hdr: #0b2646;
+    --brandbg: #1a3350;
+    --ok: #5ccf98;
+    --okb: #1b7a4a;
+    --okbg: #12392a;
+    --warn: #f0bb5a;
+    --warnbg: #3a2c0f;
+    --bad: #ff9a92;
+    --badbg: #3f1c1a;
+    --soft: #1b2a3b;
+    --onb: #fff;
+    --hero-a: #081c36;
+    --hero-b: #0d2f61;
+    --hero-c: #143f78;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1520;
+  --card: #141f2d;
+  --ink: #e8edf3;
+  --mute: #9eabba;
+  --line: #2f4156;
+  --brand: #7ab2ec;
+  --btn: #2a67b0;
+  --hdr: #0b2646;
+  --brandbg: #1a3350;
+  --ok: #5ccf98;
+  --okb: #1b7a4a;
+  --okbg: #12392a;
+  --warn: #f0bb5a;
+  --warnbg: #3a2c0f;
+  --bad: #ff9a92;
+  --badbg: #3f1c1a;
+  --soft: #1b2a3b;
+  --onb: #fff;
+  --hero-a: #081c36;
+  --hero-b: #0d2f61;
+  --hero-c: #143f78;
+}
+@media print {
+  :root,
+  :root:not([data-theme='light']),
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --bg: #fff;
+    --card: #fff;
+    --ink: #1a2330;
+    --mute: #5d6978;
+    --line: #dfe4ea;
+    --brand: #13447a;
+    --btn: #13447a;
+    --hdr: #0f3a68;
+    --brandbg: #e7eff8;
+    --ok: #1b7a4a;
+    --okb: #1b7a4a;
+    --okbg: #e3f3ea;
+    --warn: #935d00;
+    --warnbg: #fcf0d6;
+    --bad: #b02a22;
+    --badbg: #fbe8e6;
+    --soft: #eef1f5;
+    --onb: #fff;
+  }
+}
