@@ -1,0 +1,68 @@
+/* ============================================================
+   NOTICE · css/dasar.css
+   Gaya dasar
+   Reset kecil, tipografi dasar, aksesibilitas, dan aturan cetak (Berita Acara).
+   ============================================================ */
+summary {
+  list-style: none;
+}
+.text-xs {
+  font-size: 0.8125rem !important;
+  line-height: 1.25rem !important;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .chev {
+  transform: rotate(180deg);
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+input[type='checkbox'] {
+  accent-color: var(--brand);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping {
+    animation: none;
+  }
+}
+@media print {
+  #hd,
+  #gov,
+  #ft,
+  #app,
+  #toast,
+  .noprint,
+  body::before {
+    display: none !important;
+  }
+  .fixed {
+    position: static !important;
+    background: none !important;
+  }
+  .fixed * {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

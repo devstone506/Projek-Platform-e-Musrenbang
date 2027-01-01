@@ -1,0 +1,57 @@
+/* ============================================================
+   NOTICE · css/komponen.css
+   Gaya komponen tambahan
+   Tombol ganti tema, logo, dan efek hover tombol. Komponen .btn/.inp/.card/.lbl ada di <style type="text/tailwindcss"> pada index.html.
+   ============================================================ */
+.nt-logo {
+  cursor: default;
+}
+#tg .tg-sun {
+  display: none;
+}
+#tg.is-dark .tg-sun {
+  display: block;
+}
+#tg.is-dark .tg-moon {
+  display: none;
+}
+.nt-hero button {
+  transition: background-color 0.2s;
+}
+.btn {
+  transition: filter 0.15s;
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Banner utama (halaman awal): gradasi + dua lingkaran dekoratif di sudut.
+   Ukuran lingkaran diatur lewat variabel; diperkecil di layar sempit. */
+.nt-hero {
+  --c1: 152px; /* lingkaran kanan-atas: jari-jari */
+  --c1x: 106px; /* jarak pusat dari tepi kanan */
+  --c1y: 88px; /* jarak pusat dari tepi atas */
+  --c2: 282px; /* lingkaran kiri-bawah: jari-jari */
+  --c2y: 45px; /* pusat berada sekian px di bawah tepi bawah */
+  background:
+    radial-gradient(
+      circle var(--c1) at calc(100% - var(--c1x)) var(--c1y),
+      var(--hero-lingkar-1) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle var(--c2) at 0 calc(100% + var(--c2y)),
+      var(--hero-lingkar-2) 99%,
+      transparent 100%
+    ),
+    linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 60%, var(--hero-c) 100%);
+}
+@media (max-width: 640px) {
+  .nt-hero {
+    --c1: 90px;
+    --c1x: 50px;
+    --c1y: 56px;
+    --c2: 160px;
+    --c2y: 30px;
+  }
+}

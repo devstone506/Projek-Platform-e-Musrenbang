@@ -1,0 +1,90 @@
+/* ============================================================
+   NOTICE · css/animasi.css
+   Animasi
+   Gelembung banner, kemunculan halaman, bar progres, keyframes, dan pengurangan gerak (prefers-reduced-motion).
+   ============================================================ */
+.bub {
+  position: absolute;
+  border-radius: 50%;
+  width: var(--s);
+  height: var(--s);
+  background: rgba(255, 255, 255, 0.14);
+  animation: bob var(--d, 6s) ease-in-out infinite;
+  pointer-events: none;
+}
+.bub.sun {
+  background: #fdb913;
+  opacity: 0.95;
+}
+.cf {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 200;
+  animation: cf 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.nt-in > * {
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+div.h-full[style*='width'] {
+  transform-origin: left;
+  animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes wob {
+  25% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+  60% {
+    transform: rotate(2deg) scale(1.05);
+  }
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-8px) scale(1.07);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cf {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bub,
+  .nt-logo,
+  .nt-logo:hover,
+  .nt-logo.hap,
+  .nt-in > *,
+  div.h-full[style*='width'] {
+    animation: none;
+  }
+  .card,
+  .btn,
+  .nt-hero button {
+    transition: none;
+  }
+}

@@ -1,0 +1,66 @@
+# Tugas SJK: 1) web server  2) database server  3) Nagios
+# Sekali saja:  docker network create DevStone
+# Jalankan:     docker compose up -d --build
+name: notice
+
+services:
+  web:                      # 1) Web server: Apache + PHP
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: emusrenbang_web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: emusrenbang_db
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/var/www/html/index.html:ro
+      - ./css:/var/www/html/css:ro
+      - ./js:/var/www/html/js:ro
+      - ./assets:/var/www/html/assets:ro
+      - ./api:/var/www/html/api:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [DevStone]
+
+  db:                       # 2) Database server: MariaDB
+    image: mariadb:11
+    container_name: emusrenbang_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/nagios.sql:/docker-entrypoint-initdb.d/02-nagios.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [DevStone]
+
+  nagios:                   # 3) Monitoring: Nagios Core
+    build: { context: ., dockerfile: Dockerfile.nagios }
+    container_name: emusrenbang_nagios
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nagios/notice.cfg:/opt/nagios/etc/conf.d/notice.cfg:ro
+      # mengganti contoh bawaan "localhost" supaya dashboard hanya berisi server proyek
+      - ./nagios/localhost.cfg:/opt/nagios/etc/objects/localhost.cfg:ro
+    networks: [DevStone]
+
+volumes:
+  db_data:
+
+networks:
+  DevStone:
+    external: true
